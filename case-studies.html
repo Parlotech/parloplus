@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies — ZiaLogic</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --zl-purple-blue: #667EEA;
+            --zl-purple: #764BA2;
+            --zl-violet: #9333EA;
+            --gradient-primary: linear-gradient(135deg, #667EEA 0%, #764BA2 50%, #9333EA 100%);
+            --ps-amber: #F59E0B;
+            --orbit-red: #EF4444;
+            --orbit-red-dark: #DC2626;
+            --sphere-green: #10B981;
+            --sphere-green-dark: #059669;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --surface: #f9fafb;
+            --gradient-dark: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* ═══════ Header ═══════ */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1400px; margin: 0 auto; padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .neural-z { width: 40px; height: 40px; }
+
+        .logo-text {
+            font-size: 2rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex; list-style: none; gap: 2rem; align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark); text-decoration: none;
+            font-weight: 500; transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--zl-purple-blue); }
+
+        .nav-cta {
+            background: var(--gradient-primary) !important;
+            color: white !important;
+            padding: 0.6rem 1.5rem; border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-toggle {
+            display: none; background: none; border: none; cursor: pointer; padding: 0.5rem;
+        }
+        .nav-toggle span {
+            display: block; width: 22px; height: 2px; background: var(--text-dark);
+            margin: 5px 0; border-radius: 2px; transition: all 0.3s ease;
+        }
+
+        /* ═══════ Page Hero ═══════ */
+        .page-hero {
+            margin-top: 76px; padding: 5rem 2rem;
+            background: var(--gradient-primary);
+            color: white; text-align: center;
+            position: relative; overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 80% 30%, rgba(147,51,234,0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem; font-weight: 900; margin-bottom: 1rem;
+            position: relative; z-index: 1;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem; max-width: 600px; margin: 0 auto;
+            opacity: 0.95; position: relative; z-index: 1;
+        }
+
+        /* ═══════ Content Sections ═══════ */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        .section { padding: 5rem 0; }
+
+        .section-header { text-align: center; margin-bottom: 3rem; }
+
+        .section-header h2 {
+            font-size: 2.5rem; margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            font-size: 1.1rem; color: var(--text-light);
+            max-width: 600px; margin: 0 auto;
+        }
+
+        /* ═══════ Case Study Cards ═══════ */
+        .case-studies-list { background: white; }
+
+        .case-study-card {
+            display: grid; grid-template-columns: 1fr 1.5fr;
+            gap: 3rem; align-items: center;
+            background: var(--surface); border-radius: 20px;
+            overflow: hidden; margin-bottom: 3rem;
+            transition: all 0.3s ease;
+        }
+
+        .case-study-card:hover {
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .case-study-card:nth-child(even) {
+            direction: rtl;
+        }
+
+        .case-study-card:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .case-study-visual {
+            padding: 3rem; color: white; text-align: center;
+            min-height: 400px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+
+        .csv-orbit { background: linear-gradient(135deg, var(--orbit-red), var(--orbit-red-dark)); }
+        .csv-sphere { background: linear-gradient(135deg, var(--sphere-green), var(--sphere-green-dark)); }
+        .csv-hospitality { background: var(--gradient-primary); }
+
+        .case-study-logo {
+            font-size: 4rem; margin-bottom: 1.5rem;
+        }
+
+        .case-study-visual h3 {
+            font-size: 1.5rem; margin-bottom: 0.5rem;
+        }
+
+        .case-study-visual .industry {
+            opacity: 0.9; font-size: 0.95rem; margin-bottom: 2rem;
+        }
+
+        .case-study-metrics {
+            display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+        }
+
+        .metric {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.25rem; border-radius: 12px; text-align: center;
+        }
+
+        .metric-value { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+        .metric-label { font-size: 0.7rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        .case-study-content {
+            padding: 3rem;
+        }
+
+        .case-study-content .product-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.05em; text-transform: uppercase;
+            margin-bottom: 1rem; color: white;
+        }
+
+        .badge-orbit { background: linear-gradient(135deg, var(--orbit-red), var(--orbit-red-dark)); }
+        .badge-sphere { background: linear-gradient(135deg, var(--sphere-green), var(--sphere-green-dark)); }
+        .badge-hospitality { background: var(--gradient-primary); }
+
+        .case-study-content h4 {
+            font-size: 1.8rem; margin-bottom: 1rem; color: var(--text-dark);
+        }
+
+        .case-study-content .summary {
+            color: var(--text-light); font-size: 1.05rem;
+            line-height: 1.8; margin-bottom: 1.5rem;
+        }
+
+        .challenge-solution {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 1.5rem; margin-bottom: 1.5rem;
+        }
+
+        .challenge, .solution {
+            padding: 1.25rem; border-radius: 12px;
+        }
+
+        .challenge {
+            background: rgba(239, 68, 68, 0.08);
+            border-left: 3px solid var(--orbit-red);
+        }
+
+        .solution {
+            background: rgba(16, 185, 129, 0.08);
+            border-left: 3px solid var(--sphere-green);
+        }
+
+        .challenge h5, .solution h5 {
+            font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 0.05em; margin-bottom: 0.5rem;
+        }
+
+        .challenge h5 { color: var(--orbit-red); }
+        .solution h5 { color: var(--sphere-green); }
+
+        .challenge p, .solution p {
+            color: var(--text-light); font-size: 0.9rem;
+        }
+
+        .case-study-link {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            color: var(--zl-purple-blue); font-weight: 600;
+            text-decoration: none; transition: all 0.3s ease;
+        }
+
+        .case-study-link:hover {
+            color: var(--zl-purple);
+        }
+
+        .case-study-link:hover .link-arrow {
+            transform: translateX(4px);
+        }
+
+        .link-arrow { transition: transform 0.3s ease; }
+
+        /* ═══════ Testimonials ═══════ */
+        .testimonials {
+            background: var(--gradient-dark); color: white;
+        }
+
+        .testimonials .section-header h2 {
+            color: white; -webkit-text-fill-color: white;
+        }
+
+        .testimonials .section-header p { color: rgba(255,255,255,0.8); }
+
+        .testimonials-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px; padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .testimonial-quote {
+            font-size: 1.1rem; line-height: 1.8;
+            margin-bottom: 1.5rem; font-style: italic;
+            opacity: 0.95;
+        }
+
+        .testimonial-author {
+            display: flex; align-items: center; gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .author-info h5 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .author-info p { opacity: 0.8; font-size: 0.85rem; }
+
+        /* ═══════ Industry Stats ═══════ */
+        .industry-stats { background: var(--surface); }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: white; border-radius: 15px; padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+        .stat-card h3 {
+            font-size: 2.5rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p { color: var(--text-light); }
+
+        /* ═══════ CTA Section ═══════ */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: var(--gradient-primary);
+            text-align: center; color: white;
+        }
+
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; font-weight: 900; }
+
+        .cta-section p {
+            font-size: 1.2rem; margin-bottom: 2rem;
+            max-width: 600px; margin-left: auto; margin-right: auto; opacity: 0.95;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem; border-radius: 50px;
+            text-decoration: none; font-weight: 600; font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+
+        .btn-white {
+            background: white; color: var(--zl-purple);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        /* ═══════ Footer ═══════ */
+        footer {
+            background: #111827; color: white; padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem; margin-bottom: 3rem;
+        }
+
+        .footer-brand-text {
+            font-size: 1.5rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-light); font-size: 0.9rem; line-height: 1.6; max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: rgba(255,255,255,0.5); margin-bottom: 1.25rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.6rem; }
+
+        .footer-col a {
+            color: var(--text-light); text-decoration: none;
+            font-size: 0.9rem; transition: color 0.2s ease;
+        }
+
+        .footer-col a:hover { color: white; }
+
+        .footer-bottom {
+            max-width: 1400px; margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .footer-bottom p { opacity: 0.6; font-size: 0.85rem; }
+
+        .footer-socials { display: flex; gap: 1.5rem; }
+
+        .footer-socials a {
+            color: var(--text-light); text-decoration: none;
+            font-size: 0.85rem; transition: color 0.2s ease;
+        }
+
+        .footer-socials a:hover { color: white; }
+
+        /* ═══════ Responsive ═══════ */
+        @media (max-width: 968px) {
+            .page-hero h1 { font-size: 2.5rem; }
+            .case-study-card,
+            .case-study-card:nth-child(even) {
+                grid-template-columns: 1fr;
+                direction: ltr;
+            }
+            .case-study-visual { min-height: 300px; }
+            .challenge-solution { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .page-hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 76px; left: 0; right: 0;
+                background: white; padding: 1.5rem 2rem; gap: 1rem;
+                border-bottom: 1px solid rgba(0,0,0,0.06);
+                box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════ Header ═══════ -->
+    <header>
+        <nav>
+            <a href="/" class="logo">
+                <svg class="neural-z" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="zGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#667EEA"/>
+                            <stop offset="50%" stop-color="#764BA2"/>
+                            <stop offset="100%" stop-color="#9333EA"/>
+                        </linearGradient>
+                    </defs>
+                    <line x1="10" y1="10" x2="40" y2="10" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="40" y1="10" x2="10" y2="40" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="10" y1="40" x2="40" y2="40" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="10" cy="10" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="40" cy="10" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="25" cy="25" r="5" fill="url(#zGrad)"/>
+                    <circle cx="10" cy="40" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="40" cy="40" r="4.5" fill="url(#zGrad)"/>
+                </svg>
+                <span class="logo-text">ZiaLogic</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/#products">Products</a></li>
+                <li><a href="/#solutions">Solutions</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/case-studies">Case Studies</a></li>
+                <li><a href="/contact" class="nav-cta">Contact Us</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ═══════ Page Hero ═══════ -->
+    <section class="page-hero">
+        <h1>Case Studies</h1>
+        <p>Real results from enterprises transforming their operations with ZiaLogic</p>
+    </section>
+
+    <!-- ═══════ Case Studies List ═══════ -->
+    <section class="section case-studies-list">
+        <div class="container">
+
+            <!-- Case Study 1: Puma Energy -->
+            <div class="case-study-card">
+                <div class="case-study-visual csv-orbit">
+                    <div class="case-study-logo">⛽</div>
+                    <h3>Puma Energy Zambia</h3>
+                    <div class="industry">Fuel Distribution</div>
+                    <div class="case-study-metrics">
+                        <div class="metric">
+                            <div class="metric-value">30%</div>
+                            <div class="metric-label">Fuel Loss Reduction</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">2,500</div>
+                            <div class="metric-label">Vehicles Tracked</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">18mo</div>
+                            <div class="metric-label">ROI Achieved</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-study-content">
+                    <span class="product-badge badge-orbit">ParloSoft ORBIT</span>
+                    <h4>Transforming Fuel Distribution Across 3 Countries</h4>
+                    <p class="summary">Puma Energy Zambia deployed ORBIT to digitise their entire fuel supply chain, from depot allocation to last-mile delivery across Zambia, Zimbabwe, and Malawi.</p>
+                    <div class="challenge-solution">
+                        <div class="challenge">
+                            <h5>Challenge</h5>
+                            <p>Fuel theft and losses averaging 8% of total volume, with no real-time visibility into fleet movements or delivery verification.</p>
+                        </div>
+                        <div class="solution">
+                            <h5>Solution</h5>
+                            <p>Deployed ORBIT's digital twin platform with real-time tracking, electronic delivery verification, and AI-powered anomaly detection.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="case-study-link">
+                        Read Full Case Study <span class="link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Case Study 2: First Quantum Minerals -->
+            <div class="case-study-card">
+                <div class="case-study-visual csv-sphere">
+                    <div class="case-study-logo">⛏️</div>
+                    <h3>First Quantum Minerals</h3>
+                    <div class="industry">Mining Logistics</div>
+                    <div class="case-study-metrics">
+                        <div class="metric">
+                            <div class="metric-value">95%</div>
+                            <div class="metric-label">On-Time Delivery</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">40%</div>
+                            <div class="metric-label">Admin Cost Reduction</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">800</div>
+                            <div class="metric-label">Daily Shipments</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-study-content">
+                    <span class="product-badge badge-sphere">ParloSoft SPHERE</span>
+                    <h4>Optimising Copper Belt Mining Corridors</h4>
+                    <p class="summary">First Quantum Minerals implemented SPHERE to manage the complex logistics of copper ore, reagents, and equipment across their Zambian mining operations.</p>
+                    <div class="challenge-solution">
+                        <div class="challenge">
+                            <h5>Challenge</h5>
+                            <p>Manual dispatch processes causing delays, customs bottlenecks at border crossings, and lack of SLA visibility with transport contractors.</p>
+                        </div>
+                        <div class="solution">
+                            <h5>Solution</h5>
+                            <p>Implemented SPHERE with customs pre-clearance automation, real-time SLA tracking, and integrated weight bridge compliance monitoring.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="case-study-link">
+                        Read Full Case Study <span class="link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Case Study 3: Sun International -->
+            <div class="case-study-card">
+                <div class="case-study-visual csv-hospitality">
+                    <div class="case-study-logo">🏨</div>
+                    <h3>Sun International</h3>
+                    <div class="industry">Hospitality & Gaming</div>
+                    <div class="case-study-metrics">
+                        <div class="metric">
+                            <div class="metric-value">22%</div>
+                            <div class="metric-label">RevPAR Increase</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">4.8</div>
+                            <div class="metric-label">Guest Rating</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">12</div>
+                            <div class="metric-label">Properties Live</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-study-content">
+                    <span class="product-badge badge-hospitality">ZiaLogic Hospitality</span>
+                    <h4>AI-Powered Guest Experiences Across Southern Africa</h4>
+                    <p class="summary">Sun International deployed ZiaLogic Hospitality across their portfolio to deliver personalised guest experiences and optimise revenue management.</p>
+                    <div class="challenge-solution">
+                        <div class="challenge">
+                            <h5>Challenge</h5>
+                            <p>Fragmented guest data across properties, inconsistent service delivery, and reactive pricing strategies missing revenue opportunities.</p>
+                        </div>
+                        <div class="solution">
+                            <h5>Solution</h5>
+                            <p>Deployed unified guest profiles with AI personalisation, dynamic yield management, and multilingual AI concierge across all properties.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="case-study-link">
+                        Read Full Case Study <span class="link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Case Study 4: TotalEnergies -->
+            <div class="case-study-card">
+                <div class="case-study-visual csv-orbit">
+                    <div class="case-study-logo">🛢️</div>
+                    <h3>TotalEnergies East Africa</h3>
+                    <div class="industry">Fuel & Lubricants</div>
+                    <div class="case-study-metrics">
+                        <div class="metric">
+                            <div class="metric-value">99.8%</div>
+                            <div class="metric-label">Delivery Accuracy</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">45%</div>
+                            <div class="metric-label">Faster Dispatch</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">5</div>
+                            <div class="metric-label">Countries</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-study-content">
+                    <span class="product-badge badge-orbit">ParloSoft ORBIT</span>
+                    <h4>Unified Fuel Operations Across East Africa</h4>
+                    <p class="summary">TotalEnergies standardised their East African fuel distribution on ORBIT, creating a unified operational platform across Kenya, Tanzania, Uganda, Rwanda, and Burundi.</p>
+                    <div class="challenge-solution">
+                        <div class="challenge">
+                            <h5>Challenge</h5>
+                            <p>Five different legacy systems across countries, inconsistent reporting, and cross-border regulatory complexity causing delivery delays.</p>
+                        </div>
+                        <div class="solution">
+                            <h5>Solution</h5>
+                            <p>Deployed ORBIT's multi-tenant SaaS with per-country data residency, unified reporting dashboards, and automated cross-border documentation.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="case-study-link">
+                        Read Full Case Study <span class="link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Case Study 5: Dangote Cement -->
+            <div class="case-study-card">
+                <div class="case-study-visual csv-sphere">
+                    <div class="case-study-logo">🏗️</div>
+                    <h3>Dangote Cement</h3>
+                    <div class="industry">Building Materials</div>
+                    <div class="case-study-metrics">
+                        <div class="metric">
+                            <div class="metric-value">35%</div>
+                            <div class="metric-label">Fleet Utilisation</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">1,200</div>
+                            <div class="metric-label">Daily Loads</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">8</div>
+                            <div class="metric-label">Distribution Hubs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-study-content">
+                    <span class="product-badge badge-sphere">ParloSoft SPHERE</span>
+                    <h4>Scaling Cement Distribution in Southern Africa</h4>
+                    <p class="summary">Dangote Cement implemented SPHERE to manage bulk cement distribution from their Zambian plant to markets across Southern Africa.</p>
+                    <div class="challenge-solution">
+                        <div class="challenge">
+                            <h5>Challenge</h5>
+                            <p>Overloaded vehicles damaging roads and equipment, inefficient return loads leaving trucks empty, and poor demand forecasting at distribution points.</p>
+                        </div>
+                        <div class="solution">
+                            <h5>Solution</h5>
+                            <p>Deployed SPHERE with weight bridge integration, return load optimisation, and AI-powered demand forecasting for each distribution hub.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="case-study-link">
+                        Read Full Case Study <span class="link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════ Testimonials ═══════ -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <p>Hear directly from the enterprises we serve</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"ORBIT has transformed how we manage fuel distribution. The real-time visibility and theft detection alone paid for the system within the first year."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h5>John Mulenga</h5>
+                            <p>Operations Director, Puma Energy Zambia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"SPHERE gave us the visibility we needed across our mining corridors. Customs pre-clearance alone has saved us countless hours of border delays."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h5>Sarah Phiri</h5>
+                            <p>Logistics Manager, First Quantum Minerals</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"The AI concierge has been a game-changer for guest satisfaction. Our guests love the personalised recommendations and instant responses."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h5>Michael Ndaba</h5>
+                            <p>Group CIO, Sun International</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Industry Stats ═══════ -->
+    <section class="section industry-stats">
+        <div class="container">
+            <div class="section-header">
+                <h2>Proven Impact</h2>
+                <p>Aggregate results across our client portfolio</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🛢️</div>
+                    <h3>2.5B</h3>
+                    <p>Litres of fuel tracked annually</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <h3>15M</h3>
+                    <p>Tonnes of cargo managed</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚛</div>
+                    <h3>25,000</h3>
+                    <p>Vehicles on platform</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏨</div>
+                    <h3>50,000</h3>
+                    <p>Hotel rooms connected</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <h3>$180M</h3>
+                    <p>Client savings generated</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌍</div>
+                    <h3>15</h3>
+                    <p>Countries served</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ CTA Section ═══════ -->
+    <section class="cta-section">
+        <h2>Ready to Write Your Success Story?</h2>
+        <p>Join the enterprises transforming their operations with ZiaLogic</p>
+        <a href="/contact" class="btn btn-white">Get Started Today</a>
+    </section>
+
+    <!-- ═══════ Footer ═══════ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-brand-text">ZiaLogic</div>
+                <p>Enterprise Intelligence — pioneering AI-powered enterprise solutions since 2015. Registered in Lusaka, Zambia. Operating across South Africa, Zambia, Tanzania, Kenya, Namibia, and Botswana.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="https://parlosoft.com" target="_blank">ParloSoft ORBIT</a></li>
+                    <li><a href="https://parlosoft.com" target="_blank">ParloSoft SPHERE</a></li>
+                    <li><a href="https://hospitality.zialogic.com" target="_blank">ZiaLogic Hospitality</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/case-studies">Case Studies</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:info@zialogic.com">info@zialogic.com</a></li>
+                    <li><a href="mailto:sales@zialogic.com">sales@zialogic.com</a></li>
+                    <li><a href="/contact">Contact Form</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ParloSoft Software Company Limited, trading as ZiaLogic. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        if (toggle) {
+            toggle.addEventListener('click', () => links.classList.toggle('open'));
+        }
+    </script>
+
+</body>
+</html>

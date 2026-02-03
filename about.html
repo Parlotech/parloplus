@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — ZiaLogic</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --zl-purple-blue: #667EEA;
+            --zl-purple: #764BA2;
+            --zl-violet: #9333EA;
+            --gradient-primary: linear-gradient(135deg, #667EEA 0%, #764BA2 50%, #9333EA 100%);
+            --ps-amber: #F59E0B;
+            --orbit-red: #EF4444;
+            --orbit-red-dark: #DC2626;
+            --sphere-green: #10B981;
+            --sphere-green-dark: #059669;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --surface: #f9fafb;
+            --gradient-dark: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* ═══════ Header ═══════ */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1400px; margin: 0 auto; padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .neural-z { width: 40px; height: 40px; }
+
+        .logo-text {
+            font-size: 2rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex; list-style: none; gap: 2rem; align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark); text-decoration: none;
+            font-weight: 500; transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--zl-purple-blue); }
+
+        .nav-cta {
+            background: var(--gradient-primary) !important;
+            color: white !important;
+            padding: 0.6rem 1.5rem; border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-toggle {
+            display: none; background: none; border: none; cursor: pointer; padding: 0.5rem;
+        }
+        .nav-toggle span {
+            display: block; width: 22px; height: 2px; background: var(--text-dark);
+            margin: 5px 0; border-radius: 2px; transition: all 0.3s ease;
+        }
+
+        /* ═══════ Page Hero ═══════ */
+        .page-hero {
+            margin-top: 76px; padding: 5rem 2rem;
+            background: var(--gradient-primary);
+            color: white; text-align: center;
+            position: relative; overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 80% 30%, rgba(147,51,234,0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem; font-weight: 900; margin-bottom: 1rem;
+            position: relative; z-index: 1;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem; max-width: 600px; margin: 0 auto;
+            opacity: 0.95; position: relative; z-index: 1;
+        }
+
+        /* ═══════ Content Sections ═══════ */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        .section { padding: 5rem 0; }
+
+        .section-header { text-align: center; margin-bottom: 3rem; }
+
+        .section-header h2 {
+            font-size: 2.5rem; margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            font-size: 1.1rem; color: var(--text-light);
+            max-width: 600px; margin: 0 auto;
+        }
+
+        /* ═══════ Story Section ═══════ */
+        .story { background: white; }
+
+        .story-content {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+
+        .story-text h3 {
+            font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--text-dark);
+        }
+
+        .story-text p {
+            color: var(--text-light); margin-bottom: 1.5rem;
+            font-size: 1.05rem; line-height: 1.8;
+        }
+
+        .story-visual {
+            background: var(--gradient-primary);
+            border-radius: 20px; padding: 3rem;
+            color: white; text-align: center;
+        }
+
+        .story-visual-icon { font-size: 4rem; margin-bottom: 1rem; }
+
+        .story-visual h4 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+        .story-visual p { opacity: 0.9; }
+
+        /* ═══════ Timeline ═══════ */
+        .timeline { background: var(--surface); }
+
+        .timeline-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            background: white; border-radius: 15px; padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--zl-purple-blue);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .timeline-year {
+            font-size: 2rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.2rem; margin-bottom: 0.75rem; color: var(--text-dark);
+        }
+
+        .timeline-item p {
+            color: var(--text-light); font-size: 0.95rem;
+        }
+
+        /* ═══════ Leadership ═══════ */
+        .leadership { background: white; }
+
+        .leadership-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .leader-card {
+            text-align: center; padding: 2.5rem 2rem;
+            background: var(--surface); border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .leader-avatar {
+            width: 120px; height: 120px;
+            border-radius: 50%; margin: 0 auto 1.5rem;
+            background: var(--gradient-primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; color: white;
+        }
+
+        .leader-card h4 {
+            font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--text-dark);
+        }
+
+        .leader-title {
+            color: var(--zl-purple-blue); font-weight: 600;
+            margin-bottom: 1rem; font-size: 0.95rem;
+        }
+
+        .leader-card p {
+            color: var(--text-light); font-size: 0.95rem; line-height: 1.7;
+        }
+
+        /* ═══════ Locations ═══════ */
+        .locations { background: var(--gradient-dark); color: white; }
+
+        .locations .section-header h2 {
+            color: white; -webkit-text-fill-color: white;
+        }
+
+        .locations .section-header p { color: rgba(255,255,255,0.8); }
+
+        .locations-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .location-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px; padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .location-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-3px);
+        }
+
+        .location-flag { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+        .location-card h4 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+
+        .location-card p { opacity: 0.8; font-size: 0.9rem; }
+
+        .location-hq {
+            background: rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        /* ═══════ Stats Banner ═══════ */
+        .stats-banner {
+            background: var(--gradient-primary);
+            padding: 4rem 2rem; color: white;
+        }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem; max-width: 1000px; margin: 0 auto; text-align: center;
+        }
+
+        .stat-item h3 { font-size: 3rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .stat-item p { opacity: 0.9; font-size: 1rem; }
+
+        /* ═══════ CTA Section ═══════ */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: var(--surface);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem; margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem; margin-bottom: 2rem;
+            color: var(--text-light); max-width: 600px; margin-left: auto; margin-right: auto;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem; border-radius: 50px;
+            text-decoration: none; font-weight: 600; font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary); color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ═══════ Footer ═══════ */
+        footer {
+            background: #111827; color: white; padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem; margin-bottom: 3rem;
+        }
+
+        .footer-brand-text {
+            font-size: 1.5rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-light); font-size: 0.9rem; line-height: 1.6; max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: rgba(255,255,255,0.5); margin-bottom: 1.25rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.6rem; }
+
+        .footer-col a {
+            color: var(--text-light); text-decoration: none;
+            font-size: 0.9rem; transition: color 0.2s ease;
+        }
+
+        .footer-col a:hover { color: white; }
+
+        .footer-bottom {
+            max-width: 1400px; margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .footer-bottom p { opacity: 0.6; font-size: 0.85rem; }
+
+        .footer-socials { display: flex; gap: 1.5rem; }
+
+        .footer-socials a {
+            color: var(--text-light); text-decoration: none;
+            font-size: 0.85rem; transition: color 0.2s ease;
+        }
+
+        .footer-socials a:hover { color: white; }
+
+        /* ═══════ Responsive ═══════ */
+        @media (max-width: 968px) {
+            .page-hero h1 { font-size: 2.5rem; }
+            .story-content { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .page-hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 76px; left: 0; right: 0;
+                background: white; padding: 1.5rem 2rem; gap: 1rem;
+                border-bottom: 1px solid rgba(0,0,0,0.06);
+                box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════ Header ═══════ -->
+    <header>
+        <nav>
+            <a href="/" class="logo">
+                <svg class="neural-z" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="zGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#667EEA"/>
+                            <stop offset="50%" stop-color="#764BA2"/>
+                            <stop offset="100%" stop-color="#9333EA"/>
+                        </linearGradient>
+                    </defs>
+                    <line x1="10" y1="10" x2="40" y2="10" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="40" y1="10" x2="10" y2="40" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="10" y1="40" x2="40" y2="40" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="10" cy="10" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="40" cy="10" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="25" cy="25" r="5" fill="url(#zGrad)"/>
+                    <circle cx="10" cy="40" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="40" cy="40" r="4.5" fill="url(#zGrad)"/>
+                </svg>
+                <span class="logo-text">ZiaLogic</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/#products">Products</a></li>
+                <li><a href="/#solutions">Solutions</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/case-studies">Case Studies</a></li>
+                <li><a href="/contact" class="nav-cta">Contact Us</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ═══════ Page Hero ═══════ -->
+    <section class="page-hero">
+        <h1>About ZiaLogic</h1>
+        <p>Pioneering enterprise intelligence solutions across Africa since 2015</p>
+    </section>
+
+    <!-- ═══════ Our Story ═══════ -->
+    <section class="section story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h3>Our Story</h3>
+                    <p>ZiaLogic was founded in 2015 in Lusaka, Zambia, with a singular vision: to build enterprise-grade software solutions that address the unique operational challenges of African businesses.</p>
+                    <p>What started as a small team of passionate engineers has grown into a continental force, serving over 500 enterprise clients across 15 countries. Our flagship platforms — ParloSoft ORBIT for fuel logistics and SPHERE for dry cargo — have become the backbone of critical supply chains across Southern and East Africa.</p>
+                    <p>Today, we're expanding into hospitality technology, bringing the same rigour and innovation to hotels, lodges, and resorts across the continent. Our mission remains unchanged: to empower African enterprises with world-class technology built for local realities.</p>
+                </div>
+                <div class="story-visual">
+                    <div class="story-visual-icon">🌍</div>
+                    <h4>Built for Africa</h4>
+                    <p>Enterprise solutions designed for connectivity challenges, regulatory complexity, and continental scale</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Timeline ═══════ -->
+    <section class="section timeline">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Journey</h2>
+                <p>Key milestones in our growth story</p>
+            </div>
+            <div class="timeline-grid">
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <h4>Founded in Lusaka</h4>
+                    <p>ZiaLogic established as ParloSoft Software Company Limited, focusing on logistics technology for Zambian enterprises.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2017</div>
+                    <h4>ORBIT Platform Launch</h4>
+                    <p>Released our flagship fuel logistics platform, transforming how OMCs manage distribution across Zambia.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2019</div>
+                    <h4>Regional Expansion</h4>
+                    <p>Expanded operations to South Africa, Tanzania, and Kenya, serving major fuel distributors and mining companies.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2021</div>
+                    <h4>SPHERE Launch</h4>
+                    <p>Introduced our dry cargo logistics platform, addressing the needs of mining corridors and manufacturing supply chains.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <h4>200+ Team Members</h4>
+                    <p>Reached significant scale with engineering hubs in Lusaka, Johannesburg, and Nairobi.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <h4>Hospitality Division</h4>
+                    <p>Launched ZiaLogic Hospitality, bringing AI-driven guest experiences to African hotels and resorts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Stats Banner ═══════ -->
+    <section class="stats-banner">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Enterprise Clients</p>
+            </div>
+            <div class="stat-item">
+                <h3>15</h3>
+                <p>Countries Served</p>
+            </div>
+            <div class="stat-item">
+                <h3>200+</h3>
+                <p>Team Members</p>
+            </div>
+            <div class="stat-item">
+                <h3>99.9%</h3>
+                <p>Platform Uptime</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Leadership ═══════ -->
+    <section class="section leadership">
+        <div class="container">
+            <div class="section-header">
+                <h2>Leadership Team</h2>
+                <p>The people driving our mission forward</p>
+            </div>
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <div class="leader-avatar">👤</div>
+                    <h4>David Mwanza</h4>
+                    <div class="leader-title">Chief Executive Officer</div>
+                    <p>15+ years in enterprise software. Former Microsoft and SAP. Passionate about building technology that works for African realities.</p>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-avatar">👤</div>
+                    <h4>Sarah Ndlovu</h4>
+                    <div class="leader-title">Chief Technology Officer</div>
+                    <p>Distributed systems expert with experience at Amazon and Safaricom. Leads our engineering teams across three countries.</p>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-avatar">👤</div>
+                    <h4>James Ochieng</h4>
+                    <div class="leader-title">Chief Operating Officer</div>
+                    <p>Operations leader with deep logistics expertise. Previously led supply chain transformation at major East African conglomerates.</p>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-avatar">👤</div>
+                    <h4>Fatima Hassan</h4>
+                    <div class="leader-title">Chief Product Officer</div>
+                    <p>Product visionary focused on user-centred design. Built products used by millions across emerging markets.</p>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-avatar">👤</div>
+                    <h4>Michael van der Berg</h4>
+                    <div class="leader-title">VP Engineering, ParloSoft</div>
+                    <p>Leads the ORBIT and SPHERE platform teams. Expert in real-time systems and IoT edge computing.</p>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-avatar">👤</div>
+                    <h4>Grace Mutambo</h4>
+                    <div class="leader-title">VP Hospitality Solutions</div>
+                    <p>Hospitality technology veteran with 12+ years at leading hotel chains. Driving our expansion into travel and tourism.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Locations ═══════ -->
+    <section class="section locations">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Presence</h2>
+                <p>Operating across Southern and East Africa</p>
+            </div>
+            <div class="locations-grid">
+                <div class="location-card location-hq">
+                    <div class="location-flag">🇿🇲</div>
+                    <h4>Zambia</h4>
+                    <p>HQ — Lusaka</p>
+                </div>
+                <div class="location-card">
+                    <div class="location-flag">🇿🇦</div>
+                    <h4>South Africa</h4>
+                    <p>Johannesburg</p>
+                </div>
+                <div class="location-card">
+                    <div class="location-flag">🇰🇪</div>
+                    <h4>Kenya</h4>
+                    <p>Nairobi</p>
+                </div>
+                <div class="location-card">
+                    <div class="location-flag">🇹🇿</div>
+                    <h4>Tanzania</h4>
+                    <p>Dar es Salaam</p>
+                </div>
+                <div class="location-card">
+                    <div class="location-flag">🇳🇦</div>
+                    <h4>Namibia</h4>
+                    <p>Windhoek</p>
+                </div>
+                <div class="location-card">
+                    <div class="location-flag">🇧🇼</div>
+                    <h4>Botswana</h4>
+                    <p>Gaborone</p>
+                </div>
+                <div class="location-card">
+                    <div class="location-flag">🇿🇼</div>
+                    <h4>Zimbabwe</h4>
+                    <p>Harare</p>
+                </div>
+                <div class="location-card">
+                    <div class="location-flag">🇲🇿</div>
+                    <h4>Mozambique</h4>
+                    <p>Maputo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ CTA Section ═══════ -->
+    <section class="cta-section">
+        <h2>Join Our Journey</h2>
+        <p>Whether you're looking to transform your operations or join our team, we'd love to hear from you.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="/contact" class="btn btn-primary">Get in Touch</a>
+            <a href="/careers" class="btn btn-primary" style="background: var(--gradient-dark);">View Careers</a>
+        </div>
+    </section>
+
+    <!-- ═══════ Footer ═══════ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-brand-text">ZiaLogic</div>
+                <p>Enterprise Intelligence — pioneering AI-powered enterprise solutions since 2015. Registered in Lusaka, Zambia. Operating across South Africa, Zambia, Tanzania, Kenya, Namibia, and Botswana.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="https://parlosoft.com" target="_blank">ParloSoft ORBIT</a></li>
+                    <li><a href="https://parlosoft.com" target="_blank">ParloSoft SPHERE</a></li>
+                    <li><a href="https://hospitality.zialogic.com" target="_blank">ZiaLogic Hospitality</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/case-studies">Case Studies</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:info@zialogic.com">info@zialogic.com</a></li>
+                    <li><a href="mailto:sales@zialogic.com">sales@zialogic.com</a></li>
+                    <li><a href="/contact">Contact Form</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ParloSoft Software Company Limited, trading as ZiaLogic. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        if (toggle) {
+            toggle.addEventListener('click', () => links.classList.toggle('open'));
+        }
+    </script>
+
+</body>
+</html>
