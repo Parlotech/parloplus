@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact ParloPlus - Get in touch with our team for sales, support, or partnership inquiries.">
+    <title>Contact - ParloPlus</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="../index.html" class="nav__logo">
+                <span class="logo-icon">P+</span>
+                <span class="logo-text">ParloPlus</span>
+            </a>
+            <ul class="nav__menu" id="nav-menu">
+                <li class="nav__item"><a href="../index.html#features" class="nav__link">Features</a></li>
+                <li class="nav__item"><a href="../index.html#how-it-works" class="nav__link">How It Works</a></li>
+                <li class="nav__item"><a href="../index.html#pricing" class="nav__link">Pricing</a></li>
+                <li class="nav__item"><a href="../index.html#testimonials" class="nav__link">Testimonials</a></li>
+                <li class="nav__item"><a href="contact.html" class="nav__link">Contact</a></li>
+            </ul>
+            <div class="nav__actions">
+                <a href="login.html" class="btn btn--ghost">Log In</a>
+                <a href="signup.html" class="btn btn--primary">Start Free Trial</a>
+            </div>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-header__title">Contact Us</h1>
+            <p class="page-header__subtitle">Have questions? We'd love to hear from you.</p>
+        </div>
+    </section>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <form class="form" id="contact-form">
+                        <div class="form__group">
+                            <label class="form__label" for="name">Full Name</label>
+                            <input class="form__input" type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="email">Email Address</label>
+                            <input class="form__input" type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="subject">Subject</label>
+                            <select class="form__select" id="subject" name="subject">
+                                <option value="general">General Inquiry</option>
+                                <option value="sales">Sales &amp; Pricing</option>
+                                <option value="support">Technical Support</option>
+                                <option value="partnership">Partnerships</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="message">Message</label>
+                            <textarea class="form__textarea" id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--block">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-info__item">
+                        <div class="contact-info__icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="contact-info__label">Email</p>
+                            <p class="contact-info__value">hello@parloplus.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info__item">
+                        <div class="contact-info__icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="contact-info__label">Office</p>
+                            <p class="contact-info__value">San Francisco, CA<br>United States</p>
+                        </div>
+                    </div>
+                    <div class="contact-info__item">
+                        <div class="contact-info__icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="contact-info__label">Support Hours</p>
+                            <p class="contact-info__value">Monday - Friday<br>9:00 AM - 6:00 PM PST</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2025 ParloPlus by Parlotech. All rights reserved.</p>
+                <div class="footer__social">
+                    <a href="privacy.html">Privacy</a> &middot;
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
