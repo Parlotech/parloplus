@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products — ZiaLogic</title>
+    <meta name="description" content="Explore ZiaLogic's enterprise solutions: ParloSoft ORBIT for fuel logistics, SPHERE for dry cargo, and ZiaLogic Hospitality for hotels and resorts.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --zl-purple-blue: #667EEA;
+            --zl-purple: #764BA2;
+            --zl-violet: #9333EA;
+            --gradient-primary: linear-gradient(135deg, #667EEA 0%, #764BA2 50%, #9333EA 100%);
+            --ps-amber: #F59E0B;
+            --orbit-red: #EF4444;
+            --orbit-red-dark: #DC2626;
+            --sphere-green: #10B981;
+            --sphere-green-dark: #059669;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --surface: #f9fafb;
+            --gradient-dark: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* ═══════ Header ═══════ */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1400px; margin: 0 auto; padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .neural-z { width: 40px; height: 40px; }
+
+        .logo-text {
+            font-size: 2rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex; list-style: none; gap: 2rem; align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark); text-decoration: none;
+            font-weight: 500; transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--zl-purple-blue); }
+
+        .nav-cta {
+            background: var(--gradient-primary) !important;
+            color: white !important;
+            padding: 0.6rem 1.5rem; border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-toggle {
+            display: none; background: none; border: none; cursor: pointer; padding: 0.5rem;
+        }
+        .nav-toggle span {
+            display: block; width: 22px; height: 2px; background: var(--text-dark);
+            margin: 5px 0; border-radius: 2px; transition: all 0.3s ease;
+        }
+
+        /* ═══════ Page Hero ═══════ */
+        .page-hero {
+            margin-top: 76px; padding: 5rem 2rem;
+            background: var(--gradient-primary);
+            color: white; text-align: center;
+            position: relative; overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 80% 30%, rgba(147,51,234,0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem; font-weight: 900; margin-bottom: 1rem;
+            position: relative; z-index: 1;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem; max-width: 700px; margin: 0 auto;
+            opacity: 0.95; position: relative; z-index: 1;
+        }
+
+        /* ═══════ Content Sections ═══════ */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        .section { padding: 5rem 0; }
+
+        .section-alt { background: var(--surface); }
+
+        .section-header { text-align: center; margin-bottom: 3rem; }
+
+        .section-header h2 {
+            font-size: 2.5rem; margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            font-size: 1.1rem; color: var(--text-light);
+            max-width: 600px; margin: 0 auto;
+        }
+
+        /* ═══════ Product Detail ═══════ */
+        .product-detail {
+            padding: 5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .product-detail:last-of-type { border-bottom: none; }
+
+        .product-header {
+            display: flex; align-items: center; gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-icon {
+            width: 80px; height: 80px; border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: white;
+        }
+
+        .product-icon.orbit { background: linear-gradient(135deg, var(--orbit-red) 0%, var(--orbit-red-dark) 100%); }
+        .product-icon.sphere { background: linear-gradient(135deg, var(--sphere-green) 0%, var(--sphere-green-dark) 100%); }
+        .product-icon.hospitality { background: var(--gradient-primary); }
+
+        .product-title h2 {
+            font-size: 2.2rem; margin-bottom: 0.25rem;
+        }
+
+        .product-title .brand-badge {
+            display: inline-block;
+            background: var(--surface);
+            padding: 0.25rem 0.75rem; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .product-title.orbit h2 { color: var(--orbit-red); }
+        .product-title.sphere h2 { color: var(--sphere-green); }
+        .product-title.hospitality h2 { color: var(--zl-purple); }
+
+        .product-description {
+            font-size: 1.15rem; color: var(--text-light);
+            line-height: 1.8; margin-bottom: 3rem;
+            max-width: 800px;
+        }
+
+        .product-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 3rem; margin-bottom: 3rem;
+        }
+
+        .feature-block h3 {
+            font-size: 1.3rem; margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0; padding-left: 2rem;
+            position: relative; color: var(--text-light);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .feature-list li:last-child { border-bottom: none; }
+
+        .feature-list li::before {
+            content: ''; position: absolute; left: 0; top: 50%;
+            transform: translateY(-50%);
+            width: 8px; height: 8px; border-radius: 50%;
+        }
+
+        .orbit .feature-list li::before { background: var(--orbit-red); }
+        .sphere .feature-list li::before { background: var(--sphere-green); }
+        .hospitality .feature-list li::before { background: var(--zl-purple); }
+
+        .integrations {
+            background: var(--surface); border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .integrations h4 {
+            font-size: 1rem; margin-bottom: 1rem;
+            color: var(--text-light); text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .integration-list {
+            display: flex; flex-wrap: wrap; gap: 0.75rem;
+        }
+
+        .integration-tag {
+            background: white; padding: 0.5rem 1rem;
+            border-radius: 25px; font-size: 0.9rem;
+            color: var(--text-dark); font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        /* ═══════ Pricing Cards ═══════ */
+        .pricing-section {
+            background: var(--surface); border-radius: 20px;
+            padding: 3rem; margin-top: 3rem;
+        }
+
+        .pricing-section h3 {
+            font-size: 1.5rem; margin-bottom: 2rem;
+            text-align: center; color: var(--text-dark);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pricing-card {
+            background: white; border-radius: 15px;
+            padding: 2rem; text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--zl-purple-blue);
+            position: relative;
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute; top: -12px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-primary);
+            color: white; padding: 0.25rem 1rem;
+            border-radius: 20px; font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pricing-tier {
+            font-size: 1.2rem; font-weight: 700;
+            margin-bottom: 0.5rem; color: var(--text-dark);
+        }
+
+        .pricing-price {
+            font-size: 2.5rem; font-weight: 900;
+            margin-bottom: 0.25rem;
+        }
+
+        .orbit-section .pricing-price { color: var(--orbit-red); }
+        .sphere-section .pricing-price { color: var(--sphere-green); }
+        .hospitality-section .pricing-price { color: var(--zl-purple); }
+
+        .pricing-period {
+            font-size: 0.9rem; color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none; text-align: left; margin-bottom: 1.5rem;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0; padding-left: 1.5rem;
+            position: relative; color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓'; position: absolute; left: 0;
+            color: var(--sphere-green); font-weight: bold;
+        }
+
+        .pricing-btn {
+            display: inline-block; width: 100%;
+            padding: 0.85rem 1.5rem; border-radius: 50px;
+            text-decoration: none; font-weight: 600;
+            transition: all 0.3s ease; text-align: center;
+        }
+
+        .pricing-btn.primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .pricing-btn.secondary {
+            background: var(--surface);
+            color: var(--text-dark);
+        }
+
+        .pricing-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ═══════ CTA Section ═══════ */
+        .cta-section {
+            background: var(--gradient-dark);
+            color: white; padding: 5rem 2rem; text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem; margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem; opacity: 0.9; max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem; border-radius: 50px;
+            text-decoration: none; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary { background: white; color: var(--zl-purple); }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        /* ═══════ Footer ═══════ */
+        footer {
+            background: var(--gradient-dark);
+            color: white; padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3rem; margin-bottom: 3rem;
+        }
+
+        .footer-brand-text {
+            font-size: 1.8rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p { opacity: 0.7; line-height: 1.7; }
+
+        .footer-col h4 {
+            font-size: 1rem; margin-bottom: 1.25rem;
+            opacity: 0.9;
+        }
+
+        .footer-col ul { list-style: none; }
+
+        .footer-col li { margin-bottom: 0.75rem; }
+
+        .footer-col a {
+            color: white; text-decoration: none; opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-col a:hover { opacity: 1; }
+
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto;
+            padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .footer-bottom p { opacity: 0.6; font-size: 0.9rem; }
+
+        .footer-socials { display: flex; gap: 1.5rem; }
+
+        .footer-socials a {
+            color: white; text-decoration: none; opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-socials a:hover { opacity: 1; }
+
+        /* ═══════ Responsive ═══════ */
+        @media (max-width: 968px) {
+            .product-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .page-hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 76px; left: 0; right: 0;
+                background: white; padding: 1.5rem 2rem; gap: 1rem;
+                border-bottom: 1px solid rgba(0,0,0,0.06);
+                box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            }
+            .product-header { flex-direction: column; text-align: center; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════ Header ═══════ -->
+    <header>
+        <nav>
+            <a href="/" class="logo">
+                <svg class="neural-z" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="zGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#667EEA"/>
+                            <stop offset="50%" stop-color="#764BA2"/>
+                            <stop offset="100%" stop-color="#9333EA"/>
+                        </linearGradient>
+                    </defs>
+                    <line x1="10" y1="10" x2="40" y2="10" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="40" y1="10" x2="10" y2="40" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="10" y1="40" x2="40" y2="40" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="10" cy="10" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="40" cy="10" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="25" cy="25" r="5" fill="url(#zGrad)"/>
+                    <circle cx="10" cy="40" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="40" cy="40" r="4.5" fill="url(#zGrad)"/>
+                </svg>
+                <span class="logo-text">ZiaLogic</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/products">Products</a></li>
+                <li><a href="/solutions">Solutions</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/case-studies">Case Studies</a></li>
+                <li><a href="/contact" class="nav-cta">Contact Us</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ═══════ Page Hero ═══════ -->
+    <section class="page-hero">
+        <h1>Our Products</h1>
+        <p>Three powerful platforms built to transform enterprise operations across Africa's most demanding industries</p>
+    </section>
+
+    <!-- ═══════ ORBIT ═══════ -->
+    <section class="product-detail orbit-section" id="orbit">
+        <div class="container">
+            <div class="product-header">
+                <div class="product-icon orbit">O</div>
+                <div class="product-title orbit">
+                    <span class="brand-badge">ParloSoft Platform</span>
+                    <h2>ORBIT</h2>
+                </div>
+            </div>
+
+            <p class="product-description">
+                ORBIT is our flagship fuel and explosives logistics platform, providing complete digital twin visibility across your distribution network. From depot to delivery, ORBIT tracks every litre and every kilogram with AI-powered intelligence that predicts demand, optimises routes, and prevents losses before they occur.
+            </p>
+
+            <div class="product-grid orbit">
+                <div class="feature-block">
+                    <h3>Core Capabilities</h3>
+                    <ul class="feature-list">
+                        <li>Real-time vehicle tracking with geofencing alerts</li>
+                        <li>AI-powered demand forecasting and allocation</li>
+                        <li>Digital twin fuel network visualization</li>
+                        <li>Cross-border compliance automation</li>
+                        <li>Explosives tracking for mining operations</li>
+                        <li>Fuel theft detection and anomaly analytics</li>
+                        <li>Mobile driver and delivery apps</li>
+                        <li>Multi-depot inventory management</li>
+                    </ul>
+                </div>
+                <div class="feature-block">
+                    <h3>Technical Specifications</h3>
+                    <ul class="feature-list">
+                        <li>99.9% platform uptime SLA</li>
+                        <li>Sub-second GPS position updates</li>
+                        <li>Offline-first mobile architecture</li>
+                        <li>End-to-end encryption (AES-256)</li>
+                        <li>SOC 2 Type II compliant</li>
+                        <li>Multi-currency and multi-language</li>
+                        <li>REST API for custom integrations</li>
+                        <li>Dedicated African data centres</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="integrations">
+                <h4>Integrations</h4>
+                <div class="integration-list">
+                    <span class="integration-tag">SAP S/4HANA</span>
+                    <span class="integration-tag">Oracle EBS</span>
+                    <span class="integration-tag">Microsoft Dynamics</span>
+                    <span class="integration-tag">Sage</span>
+                    <span class="integration-tag">Teltonika IoT</span>
+                    <span class="integration-tag">Ctrack</span>
+                    <span class="integration-tag">FleetComplete</span>
+                </div>
+            </div>
+
+            <div class="pricing-section">
+                <h3>ORBIT Pricing</h3>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-tier">Starter</div>
+                        <div class="pricing-price">$2,500</div>
+                        <div class="pricing-period">per month</div>
+                        <ul class="pricing-features">
+                            <li>Up to 25 vehicles</li>
+                            <li>3 depot locations</li>
+                            <li>Basic analytics dashboard</li>
+                            <li>Email support</li>
+                            <li>Mobile apps included</li>
+                        </ul>
+                        <a href="/contact" class="pricing-btn secondary">Get Started</a>
+                    </div>
+                    <div class="pricing-card featured">
+                        <div class="pricing-tier">Professional</div>
+                        <div class="pricing-price">$5,000</div>
+                        <div class="pricing-period">per month</div>
+                        <ul class="pricing-features">
+                            <li>Up to 100 vehicles</li>
+                            <li>10 depot locations</li>
+                            <li>AI demand forecasting</li>
+                            <li>API access</li>
+                            <li>24/7 phone support</li>
+                            <li>Dedicated success manager</li>
+                        </ul>
+                        <a href="/contact" class="pricing-btn primary">Contact Sales</a>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-tier">Enterprise</div>
+                        <div class="pricing-price">Custom</div>
+                        <div class="pricing-period">tailored pricing</div>
+                        <ul class="pricing-features">
+                            <li>Unlimited vehicles</li>
+                            <li>Unlimited depots</li>
+                            <li>White-label options</li>
+                            <li>On-premise deployment</li>
+                            <li>Custom integrations</li>
+                            <li>SLA guarantees</li>
+                        </ul>
+                        <a href="/contact" class="pricing-btn secondary">Talk to Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ SPHERE ═══════ -->
+    <section class="product-detail sphere-section section-alt" id="sphere">
+        <div class="container">
+            <div class="product-header">
+                <div class="product-icon sphere">S</div>
+                <div class="product-title sphere">
+                    <span class="brand-badge">ParloSoft Platform</span>
+                    <h2>SPHERE</h2>
+                </div>
+            </div>
+
+            <p class="product-description">
+                SPHERE is our comprehensive dry cargo logistics platform designed for the complexities of African supply chains. Whether you're moving ore from mine to port, agricultural commodities to market, or manufactured goods across borders, SPHERE provides end-to-end visibility and control.
+            </p>
+
+            <div class="product-grid sphere">
+                <div class="feature-block">
+                    <h3>Core Capabilities</h3>
+                    <ul class="feature-list">
+                        <li>Multi-commodity cargo tracking</li>
+                        <li>Customs pre-clearance automation</li>
+                        <li>Weighbridge and axle load compliance</li>
+                        <li>Mining corridor optimization</li>
+                        <li>Multi-modal transport management</li>
+                        <li>Container and bulk cargo support</li>
+                        <li>Cross-border documentation</li>
+                        <li>Transporter performance scoring</li>
+                    </ul>
+                </div>
+                <div class="feature-block">
+                    <h3>Technical Specifications</h3>
+                    <ul class="feature-list">
+                        <li>99.9% platform uptime SLA</li>
+                        <li>Real-time weight data capture</li>
+                        <li>Offline-capable mobile apps</li>
+                        <li>Document OCR and verification</li>
+                        <li>SOLAS VGM compliance</li>
+                        <li>SADC/EAC protocol support</li>
+                        <li>Blockchain cargo verification</li>
+                        <li>Edge computing at weigh stations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="integrations">
+                <h4>Integrations</h4>
+                <div class="integration-list">
+                    <span class="integration-tag">SAP TM</span>
+                    <span class="integration-tag">Oracle Transportation</span>
+                    <span class="integration-tag">CargoWise</span>
+                    <span class="integration-tag">ASYCUDA</span>
+                    <span class="integration-tag">Port Community Systems</span>
+                    <span class="integration-tag">Rail Operators</span>
+                </div>
+            </div>
+
+            <div class="pricing-section">
+                <h3>SPHERE Pricing</h3>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-tier">Starter</div>
+                        <div class="pricing-price">$3,000</div>
+                        <div class="pricing-period">per month</div>
+                        <ul class="pricing-features">
+                            <li>Up to 50 shipments/month</li>
+                            <li>Single corridor</li>
+                            <li>Basic tracking dashboard</li>
+                            <li>Email support</li>
+                            <li>Standard documentation</li>
+                        </ul>
+                        <a href="/contact" class="pricing-btn secondary">Get Started</a>
+                    </div>
+                    <div class="pricing-card featured">
+                        <div class="pricing-tier">Professional</div>
+                        <div class="pricing-price">$7,500</div>
+                        <div class="pricing-period">per month</div>
+                        <ul class="pricing-features">
+                            <li>Up to 500 shipments/month</li>
+                            <li>Multi-corridor support</li>
+                            <li>Customs integration</li>
+                            <li>API access</li>
+                            <li>24/7 support</li>
+                            <li>Dedicated success manager</li>
+                        </ul>
+                        <a href="/contact" class="pricing-btn primary">Contact Sales</a>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-tier">Enterprise</div>
+                        <div class="pricing-price">Custom</div>
+                        <div class="pricing-period">tailored pricing</div>
+                        <ul class="pricing-features">
+                            <li>Unlimited shipments</li>
+                            <li>All corridors</li>
+                            <li>White-label options</li>
+                            <li>On-premise deployment</li>
+                            <li>Custom integrations</li>
+                            <li>SLA guarantees</li>
+                        </ul>
+                        <a href="/contact" class="pricing-btn secondary">Talk to Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Hospitality ═══════ -->
+    <section class="product-detail hospitality-section" id="hospitality">
+        <div class="container">
+            <div class="product-header">
+                <div class="product-icon hospitality">H</div>
+                <div class="product-title hospitality">
+                    <span class="brand-badge">ZiaLogic Platform</span>
+                    <h2>Hospitality</h2>
+                </div>
+            </div>
+
+            <p class="product-description">
+                ZiaLogic Hospitality brings AI-powered intelligence to hotels, lodges, and resorts across Africa. From personalized guest experiences to revenue optimization, our platform helps hospitality operators deliver world-class service while maximizing operational efficiency.
+            </p>
+
+            <div class="product-grid hospitality">
+                <div class="feature-block">
+                    <h3>Core Capabilities</h3>
+                    <ul class="feature-list">
+                        <li>AI-powered guest personalization</li>
+                        <li>Dynamic revenue and yield management</li>
+                        <li>Multi-property central management</li>
+                        <li>Multilingual AI concierge</li>
+                        <li>Housekeeping optimization</li>
+                        <li>F&B inventory and costing</li>
+                        <li>Safari activity booking</li>
+                        <li>Guest feedback analytics</li>
+                    </ul>
+                </div>
+                <div class="feature-block">
+                    <h3>Technical Specifications</h3>
+                    <ul class="feature-list">
+                        <li>99.9% platform uptime SLA</li>
+                        <li>Real-time occupancy dashboards</li>
+                        <li>Offline POS functionality</li>
+                        <li>PCI DSS compliant payments</li>
+                        <li>GDPR/POPIA data protection</li>
+                        <li>Multi-currency support</li>
+                        <li>Channel manager connectivity</li>
+                        <li>Mobile guest app (iOS/Android)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="integrations">
+                <h4>Integrations</h4>
+                <div class="integration-list">
+                    <span class="integration-tag">Opera PMS</span>
+                    <span class="integration-tag">Mews</span>
+                    <span class="integration-tag">Booking.com</span>
+                    <span class="integration-tag">Expedia</span>
+                    <span class="integration-tag">Stripe</span>
+                    <span class="integration-tag">DPO Group</span>
+                    <span class="integration-tag">Micros POS</span>
+                </div>
+            </div>
+
+            <div class="pricing-section">
+                <h3>Hospitality Pricing</h3>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-tier">Boutique</div>
+                        <div class="pricing-price">$1,500</div>
+                        <div class="pricing-period">per month</div>
+                        <ul class="pricing-features">
+                            <li>Up to 30 rooms</li>
+                            <li>Single property</li>
+                            <li>Core PMS features</li>
+                            <li>Email support</li>
+                            <li>Basic reporting</li>
+                        </ul>
+                        <a href="/contact" class="pricing-btn secondary">Get Started</a>
+                    </div>
+                    <div class="pricing-card featured">
+                        <div class="pricing-tier">Resort</div>
+                        <div class="pricing-price">$4,000</div>
+                        <div class="pricing-period">per month</div>
+                        <ul class="pricing-features">
+                            <li>Up to 150 rooms</li>
+                            <li>Multi-outlet support</li>
+                            <li>AI revenue management</li>
+                            <li>Guest app included</li>
+                            <li>24/7 support</li>
+                            <li>Dedicated success manager</li>
+                        </ul>
+                        <a href="/contact" class="pricing-btn primary">Contact Sales</a>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-tier">Group</div>
+                        <div class="pricing-price">Custom</div>
+                        <div class="pricing-period">tailored pricing</div>
+                        <ul class="pricing-features">
+                            <li>Unlimited rooms</li>
+                            <li>Multi-property dashboard</li>
+                            <li>White-label apps</li>
+                            <li>Custom integrations</li>
+                            <li>On-premise option</li>
+                            <li>SLA guarantees</li>
+                        </ul>
+                        <a href="/contact" class="pricing-btn secondary">Talk to Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ CTA Section ═══════ -->
+    <section class="cta-section">
+        <h2>Ready to Transform Your Operations?</h2>
+        <p>Let's discuss how our platforms can address your specific challenges and drive measurable results.</p>
+        <a href="/contact" class="btn btn-primary">Schedule a Demo</a>
+    </section>
+
+    <!-- ═══════ Footer ═══════ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-brand-text">ZiaLogic</div>
+                <p>Enterprise Intelligence — pioneering AI-powered enterprise solutions since 2015. Registered in Lusaka, Zambia. Operating across South Africa, Zambia, Tanzania, Kenya, Namibia, and Botswana.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="/products#orbit">ParloSoft ORBIT</a></li>
+                    <li><a href="/products#sphere">ParloSoft SPHERE</a></li>
+                    <li><a href="/products#hospitality">ZiaLogic Hospitality</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/case-studies">Case Studies</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:info@zialogic.com">info@zialogic.com</a></li>
+                    <li><a href="mailto:sales@zialogic.com">sales@zialogic.com</a></li>
+                    <li><a href="/contact">Contact Form</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ParloSoft Software Company Limited, trading as ZiaLogic. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        if (toggle) {
+            toggle.addEventListener('click', () => links.classList.toggle('open'));
+        }
+    </script>
+
+</body>
+</html>

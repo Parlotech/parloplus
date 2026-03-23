@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry Solutions — ZiaLogic</title>
+    <meta name="description" content="ZiaLogic industry solutions for Mining & Resources, Oil & Gas, and Hospitality sectors across Africa.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --zl-purple-blue: #667EEA;
+            --zl-purple: #764BA2;
+            --zl-violet: #9333EA;
+            --gradient-primary: linear-gradient(135deg, #667EEA 0%, #764BA2 50%, #9333EA 100%);
+            --ps-amber: #F59E0B;
+            --orbit-red: #EF4444;
+            --orbit-red-dark: #DC2626;
+            --sphere-green: #10B981;
+            --sphere-green-dark: #059669;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --surface: #f9fafb;
+            --gradient-dark: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* ═══════ Header ═══════ */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1400px; margin: 0 auto; padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .neural-z { width: 40px; height: 40px; }
+
+        .logo-text {
+            font-size: 2rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex; list-style: none; gap: 2rem; align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark); text-decoration: none;
+            font-weight: 500; transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--zl-purple-blue); }
+
+        .nav-cta {
+            background: var(--gradient-primary) !important;
+            color: white !important;
+            padding: 0.6rem 1.5rem; border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-toggle {
+            display: none; background: none; border: none; cursor: pointer; padding: 0.5rem;
+        }
+        .nav-toggle span {
+            display: block; width: 22px; height: 2px; background: var(--text-dark);
+            margin: 5px 0; border-radius: 2px; transition: all 0.3s ease;
+        }
+
+        /* ═══════ Page Hero ═══════ */
+        .page-hero {
+            margin-top: 76px; padding: 5rem 2rem;
+            background: var(--gradient-primary);
+            color: white; text-align: center;
+            position: relative; overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 80% 30%, rgba(147,51,234,0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem; font-weight: 900; margin-bottom: 1rem;
+            position: relative; z-index: 1;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem; max-width: 700px; margin: 0 auto;
+            opacity: 0.95; position: relative; z-index: 1;
+        }
+
+        /* ═══════ Content Sections ═══════ */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        .section { padding: 5rem 0; }
+
+        .section-alt { background: var(--surface); }
+
+        /* ═══════ Industry Solution ═══════ */
+        .solution-section {
+            padding: 5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .solution-section:last-of-type { border-bottom: none; }
+
+        .solution-header {
+            display: flex; align-items: center; gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .solution-icon {
+            width: 90px; height: 90px; border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: white;
+        }
+
+        .solution-icon.mining { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+        .solution-icon.oil-gas { background: linear-gradient(135deg, var(--orbit-red) 0%, var(--orbit-red-dark) 100%); }
+        .solution-icon.hospitality { background: var(--gradient-primary); }
+        .solution-icon.agriculture { background: linear-gradient(135deg, var(--sphere-green) 0%, var(--sphere-green-dark) 100%); }
+
+        .solution-title h2 {
+            font-size: 2.2rem; margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .solution-title p {
+            color: var(--text-light); font-size: 1.1rem;
+        }
+
+        .solution-content {
+            display: grid; grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem; margin-bottom: 3rem;
+        }
+
+        .solution-overview h3 {
+            font-size: 1.4rem; margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .solution-overview p {
+            color: var(--text-light); font-size: 1.05rem;
+            line-height: 1.8; margin-bottom: 1.5rem;
+        }
+
+        .challenge-list {
+            list-style: none; margin-bottom: 2rem;
+        }
+
+        .challenge-list li {
+            padding: 0.75rem 0; padding-left: 2rem;
+            position: relative; color: var(--text-light);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .challenge-list li:last-child { border-bottom: none; }
+
+        .challenge-list li::before {
+            content: ''; position: absolute; left: 0; top: 50%;
+            transform: translateY(-50%);
+            width: 10px; height: 10px; border-radius: 50%;
+            background: var(--zl-purple-blue);
+        }
+
+        .solution-products h4 {
+            font-size: 1rem; margin-bottom: 1rem;
+            color: var(--text-light); text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .product-tags {
+            display: flex; flex-wrap: wrap; gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-tag {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.6rem 1.25rem; border-radius: 25px;
+            font-size: 0.95rem; font-weight: 600;
+            text-decoration: none; transition: all 0.3s ease;
+        }
+
+        .product-tag.orbit {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--orbit-red);
+        }
+
+        .product-tag.sphere {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--sphere-green);
+        }
+
+        .product-tag.hospitality {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--zl-purple-blue);
+        }
+
+        .product-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ═══════ Benefits Grid ═══════ */
+        .benefits-card {
+            background: var(--surface); border-radius: 20px;
+            padding: 2.5rem;
+        }
+
+        .benefits-card h3 {
+            font-size: 1.3rem; margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .benefit-item {
+            display: flex; gap: 1rem; margin-bottom: 1.25rem;
+        }
+
+        .benefit-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; flex-shrink: 0;
+        }
+
+        .mining .benefit-icon { background: rgba(245, 158, 11, 0.15); }
+        .oil-gas .benefit-icon { background: rgba(239, 68, 68, 0.15); }
+        .hospitality-sol .benefit-icon { background: rgba(102, 126, 234, 0.15); }
+        .agriculture .benefit-icon { background: rgba(16, 185, 129, 0.15); }
+
+        .benefit-text h4 {
+            font-size: 1rem; margin-bottom: 0.25rem;
+            color: var(--text-dark);
+        }
+
+        .benefit-text p {
+            font-size: 0.9rem; color: var(--text-light);
+        }
+
+        /* ═══════ Stats Banner ═══════ */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem; margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: white; border-radius: 15px;
+            padding: 1.5rem; text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem; font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .mining .stat-card h3 { color: #F59E0B; }
+        .oil-gas .stat-card h3 { color: var(--orbit-red); }
+        .hospitality-sol .stat-card h3 { color: var(--zl-purple-blue); }
+        .agriculture .stat-card h3 { color: var(--sphere-green); }
+
+        .stat-card p {
+            font-size: 0.9rem; color: var(--text-light);
+        }
+
+        /* ═══════ Countries Served ═══════ */
+        .countries-section {
+            margin-top: 2rem;
+        }
+
+        .countries-section h4 {
+            font-size: 0.9rem; margin-bottom: 1rem;
+            color: var(--text-light); text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .country-flags {
+            display: flex; flex-wrap: wrap; gap: 0.5rem;
+        }
+
+        .country-flag {
+            background: white; padding: 0.4rem 0.8rem;
+            border-radius: 20px; font-size: 0.85rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        /* ═══════ CTA Section ═══════ */
+        .cta-section {
+            background: var(--gradient-dark);
+            color: white; padding: 5rem 2rem; text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem; margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem; opacity: 0.9; max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem; border-radius: 50px;
+            text-decoration: none; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary { background: white; color: var(--zl-purple); }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent; color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: white; color: var(--zl-purple);
+            border-color: white;
+        }
+
+        /* ═══════ Footer ═══════ */
+        footer {
+            background: var(--gradient-dark);
+            color: white; padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3rem; margin-bottom: 3rem;
+        }
+
+        .footer-brand-text {
+            font-size: 1.8rem; font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p { opacity: 0.7; line-height: 1.7; }
+
+        .footer-col h4 {
+            font-size: 1rem; margin-bottom: 1.25rem;
+            opacity: 0.9;
+        }
+
+        .footer-col ul { list-style: none; }
+
+        .footer-col li { margin-bottom: 0.75rem; }
+
+        .footer-col a {
+            color: white; text-decoration: none; opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-col a:hover { opacity: 1; }
+
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto;
+            padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .footer-bottom p { opacity: 0.6; font-size: 0.9rem; }
+
+        .footer-socials { display: flex; gap: 1.5rem; }
+
+        .footer-socials a {
+            color: white; text-decoration: none; opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-socials a:hover { opacity: 1; }
+
+        /* ═══════ Responsive ═══════ */
+        @media (max-width: 968px) {
+            .solution-content { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .page-hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 76px; left: 0; right: 0;
+                background: white; padding: 1.5rem 2rem; gap: 1rem;
+                border-bottom: 1px solid rgba(0,0,0,0.06);
+                box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            }
+            .solution-header { flex-direction: column; text-align: center; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .cta-section .btn { display: block; margin: 0.5rem auto; }
+            .btn-secondary { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════ Header ═══════ -->
+    <header>
+        <nav>
+            <a href="/" class="logo">
+                <svg class="neural-z" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="zGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#667EEA"/>
+                            <stop offset="50%" stop-color="#764BA2"/>
+                            <stop offset="100%" stop-color="#9333EA"/>
+                        </linearGradient>
+                    </defs>
+                    <line x1="10" y1="10" x2="40" y2="10" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="40" y1="10" x2="10" y2="40" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="10" y1="40" x2="40" y2="40" stroke="url(#zGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="10" cy="10" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="40" cy="10" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="25" cy="25" r="5" fill="url(#zGrad)"/>
+                    <circle cx="10" cy="40" r="4.5" fill="url(#zGrad)"/>
+                    <circle cx="40" cy="40" r="4.5" fill="url(#zGrad)"/>
+                </svg>
+                <span class="logo-text">ZiaLogic</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/products">Products</a></li>
+                <li><a href="/solutions">Solutions</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/case-studies">Case Studies</a></li>
+                <li><a href="/contact" class="nav-cta">Contact Us</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ═══════ Page Hero ═══════ -->
+    <section class="page-hero">
+        <h1>Industry Solutions</h1>
+        <p>AI-powered enterprise platforms tailored to the unique challenges of Africa's most demanding sectors</p>
+    </section>
+
+    <!-- ═══════ Mining & Resources ═══════ -->
+    <section class="solution-section mining" id="mining">
+        <div class="container">
+            <div class="solution-header">
+                <div class="solution-icon mining">&#9874;</div>
+                <div class="solution-title">
+                    <h2>Mining & Resources</h2>
+                    <p>Complete logistics visibility across the mining value chain</p>
+                </div>
+            </div>
+
+            <div class="solution-content">
+                <div class="solution-overview">
+                    <h3>The Challenge</h3>
+                    <p>
+                        Mining operations in Africa face unique logistics challenges: remote locations, complex multi-modal transport networks, strict regulatory requirements for explosives and hazardous materials, and the need to maintain 24/7 production schedules.
+                    </p>
+                    <p>
+                        From copper in the Zambian Copperbelt to platinum in Bushveld, our platforms power the logistics that keep mines running efficiently and safely.
+                    </p>
+
+                    <ul class="challenge-list">
+                        <li>Fuel distribution to remote mine sites</li>
+                        <li>Explosives tracking and compliance</li>
+                        <li>Ore transport from pit to port</li>
+                        <li>Cross-border transport documentation</li>
+                        <li>Weighbridge and axle load management</li>
+                        <li>Contractor fleet coordination</li>
+                    </ul>
+
+                    <div class="solution-products">
+                        <h4>Recommended Products</h4>
+                        <div class="product-tags">
+                            <a href="/products#orbit" class="product-tag orbit">ORBIT — Fuel & Explosives</a>
+                            <a href="/products#sphere" class="product-tag sphere">SPHERE — Cargo Logistics</a>
+                        </div>
+                    </div>
+
+                    <div class="countries-section">
+                        <h4>Active Mining Markets</h4>
+                        <div class="country-flags">
+                            <span class="country-flag">Zambia</span>
+                            <span class="country-flag">South Africa</span>
+                            <span class="country-flag">DRC</span>
+                            <span class="country-flag">Tanzania</span>
+                            <span class="country-flag">Botswana</span>
+                            <span class="country-flag">Namibia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benefits-card">
+                    <h3>Key Benefits</h3>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128640;</div>
+                        <div class="benefit-text">
+                            <h4>Real-Time Visibility</h4>
+                            <p>Track every vehicle, every litre, and every tonne across your entire logistics network.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128274;</div>
+                        <div class="benefit-text">
+                            <h4>Compliance Automation</h4>
+                            <p>Automated explosives permits, cross-border documentation, and safety certifications.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128200;</div>
+                        <div class="benefit-text">
+                            <h4>Loss Prevention</h4>
+                            <p>AI-powered anomaly detection identifies fuel theft and cargo discrepancies before they escalate.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#9881;</div>
+                        <div class="benefit-text">
+                            <h4>Optimised Routes</h4>
+                            <p>Dynamic routing algorithms that account for road conditions, weight limits, and border delays.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h3>45+</h3>
+                    <p>Mining Clients</p>
+                </div>
+                <div class="stat-card">
+                    <h3>12M</h3>
+                    <p>Litres Tracked Monthly</p>
+                </div>
+                <div class="stat-card">
+                    <h3>98%</h3>
+                    <p>Delivery Accuracy</p>
+                </div>
+                <div class="stat-card">
+                    <h3>23%</h3>
+                    <p>Average Cost Reduction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Oil & Gas ═══════ -->
+    <section class="solution-section oil-gas section-alt" id="oil-gas">
+        <div class="container">
+            <div class="solution-header">
+                <div class="solution-icon oil-gas">&#9981;</div>
+                <div class="solution-title">
+                    <h2>Oil & Gas / Energy</h2>
+                    <p>Digital twin visibility for fuel distribution networks</p>
+                </div>
+            </div>
+
+            <div class="solution-content">
+                <div class="solution-overview">
+                    <h3>The Challenge</h3>
+                    <p>
+                        Oil marketing companies across Africa face intense competition, thin margins, and sophisticated fuel theft. Managing a network of depots, transporters, and retail stations requires real-time visibility and predictive intelligence.
+                    </p>
+                    <p>
+                        Our ORBIT platform provides the digital twin infrastructure that leading OMCs use to protect margins, optimise distribution, and ensure regulatory compliance.
+                    </p>
+
+                    <ul class="challenge-list">
+                        <li>Multi-depot inventory optimization</li>
+                        <li>Tanker fleet tracking and geofencing</li>
+                        <li>Fuel theft detection and prevention</li>
+                        <li>Demand forecasting and allocation</li>
+                        <li>Retail station automation</li>
+                        <li>Cross-border excise compliance</li>
+                    </ul>
+
+                    <div class="solution-products">
+                        <h4>Recommended Products</h4>
+                        <div class="product-tags">
+                            <a href="/products#orbit" class="product-tag orbit">ORBIT — Fuel Logistics</a>
+                        </div>
+                    </div>
+
+                    <div class="countries-section">
+                        <h4>Active Energy Markets</h4>
+                        <div class="country-flags">
+                            <span class="country-flag">Zambia</span>
+                            <span class="country-flag">Kenya</span>
+                            <span class="country-flag">Tanzania</span>
+                            <span class="country-flag">Zimbabwe</span>
+                            <span class="country-flag">Malawi</span>
+                            <span class="country-flag">Mozambique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benefits-card">
+                    <h3>Key Benefits</h3>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128269;</div>
+                        <div class="benefit-text">
+                            <h4>Theft Detection</h4>
+                            <p>AI algorithms that identify discrepancies between loading, transit, and delivery volumes.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128202;</div>
+                        <div class="benefit-text">
+                            <h4>Demand Forecasting</h4>
+                            <p>Predictive models that optimize depot inventory levels and tanker scheduling.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128736;</div>
+                        <div class="benefit-text">
+                            <h4>Fleet Optimization</h4>
+                            <p>Route planning that minimises empty runs and maximises tanker utilization.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128187;</div>
+                        <div class="benefit-text">
+                            <h4>ERP Integration</h4>
+                            <p>Seamless connection to SAP, Oracle, and local accounting systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h3>28</h3>
+                    <p>OMC Clients</p>
+                </div>
+                <div class="stat-card">
+                    <h3>850+</h3>
+                    <p>Tankers Tracked</p>
+                </div>
+                <div class="stat-card">
+                    <h3>$4.2M</h3>
+                    <p>Theft Prevented (2024)</p>
+                </div>
+                <div class="stat-card">
+                    <h3>15%</h3>
+                    <p>Fleet Cost Reduction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Hospitality ═══════ -->
+    <section class="solution-section hospitality-sol" id="hospitality">
+        <div class="container">
+            <div class="solution-header">
+                <div class="solution-icon hospitality">&#127976;</div>
+                <div class="solution-title">
+                    <h2>Hospitality & Tourism</h2>
+                    <p>AI-powered guest experiences and operational excellence</p>
+                </div>
+            </div>
+
+            <div class="solution-content">
+                <div class="solution-overview">
+                    <h3>The Challenge</h3>
+                    <p>
+                        African hospitality operators — from boutique safari lodges to urban business hotels — need technology that delivers world-class guest experiences while managing the operational complexities of remote locations, seasonal demand, and multi-property portfolios.
+                    </p>
+                    <p>
+                        ZiaLogic Hospitality combines AI-powered personalization with robust operational tools, designed specifically for the African hospitality market.
+                    </p>
+
+                    <ul class="challenge-list">
+                        <li>Guest personalization and loyalty</li>
+                        <li>Dynamic revenue and yield management</li>
+                        <li>Multi-property central management</li>
+                        <li>Safari activity and tour booking</li>
+                        <li>F&B inventory and cost control</li>
+                        <li>Offline-capable remote operations</li>
+                    </ul>
+
+                    <div class="solution-products">
+                        <h4>Recommended Products</h4>
+                        <div class="product-tags">
+                            <a href="/products#hospitality" class="product-tag hospitality">ZiaLogic Hospitality</a>
+                        </div>
+                    </div>
+
+                    <div class="countries-section">
+                        <h4>Active Hospitality Markets</h4>
+                        <div class="country-flags">
+                            <span class="country-flag">Tanzania</span>
+                            <span class="country-flag">Kenya</span>
+                            <span class="country-flag">South Africa</span>
+                            <span class="country-flag">Zambia</span>
+                            <span class="country-flag">Botswana</span>
+                            <span class="country-flag">Rwanda</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benefits-card">
+                    <h3>Key Benefits</h3>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#129302;</div>
+                        <div class="benefit-text">
+                            <h4>AI Concierge</h4>
+                            <p>Multilingual guest assistance that handles inquiries, bookings, and recommendations 24/7.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128176;</div>
+                        <div class="benefit-text">
+                            <h4>Revenue Optimization</h4>
+                            <p>Dynamic pricing algorithms that maximize RevPAR based on demand patterns and competitive rates.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128241;</div>
+                        <div class="benefit-text">
+                            <h4>Guest App</h4>
+                            <p>Branded mobile app for check-in, room service, activity booking, and in-stay requests.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#127760;</div>
+                        <div class="benefit-text">
+                            <h4>Offline-First</h4>
+                            <p>Full functionality even without internet — perfect for remote safari lodges.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h3>65+</h3>
+                    <p>Properties Live</p>
+                </div>
+                <div class="stat-card">
+                    <h3>4,200</h3>
+                    <p>Rooms Managed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>18%</h3>
+                    <p>RevPAR Increase</p>
+                </div>
+                <div class="stat-card">
+                    <h3>4.8</h3>
+                    <p>Avg Guest Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Agriculture (Brief) ═══════ -->
+    <section class="solution-section agriculture section-alt" id="agriculture">
+        <div class="container">
+            <div class="solution-header">
+                <div class="solution-icon agriculture">&#127807;</div>
+                <div class="solution-title">
+                    <h2>Agriculture & Commodities</h2>
+                    <p>Coming soon: Farm-to-market logistics intelligence</p>
+                </div>
+            </div>
+
+            <div class="solution-content">
+                <div class="solution-overview">
+                    <h3>In Development</h3>
+                    <p>
+                        We're expanding SPHERE to address the unique challenges of agricultural supply chains: seasonal harvests, cold chain requirements, commodity grading, and smallholder aggregation.
+                    </p>
+                    <p>
+                        Join our pilot programme to help shape the future of agricultural logistics technology in Africa.
+                    </p>
+
+                    <div class="solution-products">
+                        <h4>Pilot Product</h4>
+                        <div class="product-tags">
+                            <a href="/products#sphere" class="product-tag sphere">SPHERE — Agri Extension</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benefits-card">
+                    <h3>Planned Capabilities</h3>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#127806;</div>
+                        <div class="benefit-text">
+                            <h4>Harvest Tracking</h4>
+                            <p>Visibility from farm gate to processing facility to export terminal.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#10052;</div>
+                        <div class="benefit-text">
+                            <h4>Cold Chain Monitoring</h4>
+                            <p>Temperature tracking for perishable commodities.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">&#128220;</div>
+                        <div class="benefit-text">
+                            <h4>Commodity Grading</h4>
+                            <p>Digital quality certificates and grading integration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ CTA Section ═══════ -->
+    <section class="cta-section">
+        <h2>Let's Discuss Your Industry Challenges</h2>
+        <p>Our team has deep expertise across mining, energy, hospitality, and logistics. Let's explore how we can help.</p>
+        <div>
+            <a href="/contact" class="btn btn-primary">Schedule a Consultation</a>
+            <a href="/case-studies" class="btn btn-secondary">View Case Studies</a>
+        </div>
+    </section>
+
+    <!-- ═══════ Footer ═══════ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-brand-text">ZiaLogic</div>
+                <p>Enterprise Intelligence — pioneering AI-powered enterprise solutions since 2015. Registered in Lusaka, Zambia. Operating across South Africa, Zambia, Tanzania, Kenya, Namibia, and Botswana.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="/products#orbit">ParloSoft ORBIT</a></li>
+                    <li><a href="/products#sphere">ParloSoft SPHERE</a></li>
+                    <li><a href="/products#hospitality">ZiaLogic Hospitality</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/case-studies">Case Studies</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:info@zialogic.com">info@zialogic.com</a></li>
+                    <li><a href="mailto:sales@zialogic.com">sales@zialogic.com</a></li>
+                    <li><a href="/contact">Contact Form</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ParloSoft Software Company Limited, trading as ZiaLogic. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        if (toggle) {
+            toggle.addEventListener('click', () => links.classList.toggle('open'));
+        }
+    </script>
+
+</body>
+</html>
